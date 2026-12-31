@@ -1,6 +1,7 @@
 import { cn } from "@/utils/cn";
 import { Text } from "@radix-ui/themes";
 import Link from "next/link";
+import { basePath } from "../constant";
 import { getPosts } from "./getPosts";
 
 export default async function Page() {
@@ -15,7 +16,7 @@ export default async function Page() {
     >
       {posts.map((post) => {
         return (
-          <Link href={`log/${post.meta.slug}`} key={post.meta.slug}>
+          <Link href={`${basePath}/log/${post.meta.slug}`} key={post.meta.slug}>
             <div className="flex flex-col gap-y-2 text-gray-12 px-2 py-1">
               <Text size="2">
                 {post.meta.title}

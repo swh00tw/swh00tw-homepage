@@ -1,0 +1,79 @@
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  cursor: pointer;
+  list-style: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.trigger:hover,
+.root[open] .trigger {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trigger:focus-visible,
+.item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 50;
+  margin: 0;
+  padding: 4px;
+  width: 280px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  color: #1c1c1c;
+  background: #fff;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item:hover {
+  background: #eee;
+}
+
+.item[aria-current] .id {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.id {
+  min-width: 20px;
+}
+
+.year {
+  margin-left: auto;
+  color: #666;
+}
+
+@media (max-width: 640px) {
+  .trigger {
+    padding: 10px 14px;
+  }
+}

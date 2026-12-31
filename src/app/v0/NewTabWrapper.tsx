@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { basePath } from "./constant";
 import { useOpenTabs } from "./OpenTabProvider";
 
 export function NewTabWrapper({ children }: { children: React.ReactNode }) {
@@ -10,7 +11,7 @@ export function NewTabWrapper({ children }: { children: React.ReactNode }) {
   // invoke on mount
   useEffect(() => {
     pushTab({
-      label: pathname,
+      label: pathname.replace(basePath, ""),
       href: pathname,
       allowClose: true,
     });

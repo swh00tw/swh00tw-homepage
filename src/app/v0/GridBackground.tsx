@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/utils/cn";
+import { basePath } from "./constant";
 import { GridPattern } from "./GridPattern";
 import React, { useMemo, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -82,7 +83,7 @@ export default function GridBackground({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const displayNameOnBg = pathname === "/";
+  const displayNameOnBg = pathname === basePath;
   const [ref, setRef] = useState<HTMLDivElement | null>(null);
   const [windowSize, setWindowSize] = useState(() => {
     if (typeof window === "undefined") {

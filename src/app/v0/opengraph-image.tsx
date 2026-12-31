@@ -14,10 +14,10 @@ export const contentType = "image/png";
 
 export default async function Image() {
   const workSansRegular = fetch(
-    new URL("../assets/WorkSans-Regular.ttf", import.meta.url),
+    new URL("../../assets/WorkSans-Regular.ttf", import.meta.url),
   ).then((res) => res.arrayBuffer());
   const workSansMedium = fetch(
-    new URL("../assets/WorkSans-Medium.ttf", import.meta.url),
+    new URL("../../assets/WorkSans-Medium.ttf", import.meta.url),
   ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(

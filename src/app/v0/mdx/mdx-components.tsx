@@ -1,4 +1,5 @@
 import type { MDXComponents } from "mdx/types";
+import { basePath } from "@/app/v0/constant";
 import { cn } from "@/utils/cn";
 import { Text } from "@radix-ui/themes";
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
@@ -76,7 +77,7 @@ export const mdxComponents: MDXComponents = {
     return (
       <Link
         {...props}
-        href={props.href || "/404"}
+        href={sameDomain ? `${basePath}${props.href}` : props.href || "/404"}
         className={cn("text-blue-11")}
         target={sameDomain ? undefined : "_blank"}
       />

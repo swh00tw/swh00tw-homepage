@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { getProject } from "./getProject";
-import { MDXCustom } from "@/app/mdx/mdx-components";
-import { projectsMarkdownPath as projectsDir } from "@/app/constant";
-import { NewTabWrapper } from "@/app/NewTabWrapper";
+import { MDXCustom } from "@/app/v0/mdx/mdx-components";
+import { projectsMarkdownPath as projectsDir } from "@/app/v0/constant";
+import { NewTabWrapper } from "@/app/v0/NewTabWrapper";
 
 export async function generateStaticParams() {
   const files = fs.readdirSync(path.join(projectsDir), {
