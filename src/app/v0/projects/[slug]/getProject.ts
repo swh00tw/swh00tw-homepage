@@ -3,7 +3,7 @@ import matter from "gray-matter";
 import fs from "fs";
 import path from "path";
 import { projectFrontmatterSchema } from "../getProjects";
-import { projectsMarkdownPath } from "@/app/constant";
+import { projectsMarkdownPath } from "@/app/v0/constant";
 
 export function getProject({ slug }: { slug: string }) {
   const markdownFile = fs.readFileSync(

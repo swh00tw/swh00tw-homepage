@@ -1,0 +1,54 @@
+@config "./tailwind.config.ts";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --ink: #10291d;
+  --muted: #52685d;
+  --rule: #d3ddd8;
+  --link: #0e5a3c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1a13;
+    --ink: #e9f2ed;
+    --muted: #9db3a8;
+    --rule: #21382d;
+    --link: #f9c6d3;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Cells light up at once and cool down slowly, so the pointer leaves a trail. */
+.cell {
+  fill: rgb(255 255 255 / 0.045);
+  transition: fill 1.4s ease-out;
+}
+
+.cell[data-on="true"] {
+  fill: theme("colors.petal");
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    fill: theme("colors.sun");
+    transition-duration: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

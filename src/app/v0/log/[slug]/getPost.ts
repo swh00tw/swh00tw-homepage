@@ -3,7 +3,7 @@ import matter from "gray-matter";
 import fs from "fs";
 import path from "path";
 import { postFrontmatterSchema } from "../getPosts";
-import { postsMarkdownPath } from "@/app/constant";
+import { postsMarkdownPath } from "@/app/v0/constant";
 
 export function getPost({ slug }: { slug: string }) {
   const markdownFile = fs.readFileSync(

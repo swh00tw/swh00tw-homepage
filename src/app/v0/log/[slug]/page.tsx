@@ -1,6 +1,6 @@
-import { NewTabWrapper } from "@/app/NewTabWrapper";
+import { NewTabWrapper } from "@/app/v0/NewTabWrapper";
 import { getPost } from "./getPost";
-import { MDXCustom } from "@/app/mdx/mdx-components";
+import { MDXCustom } from "@/app/v0/mdx/mdx-components";
 import { getPosts } from "../getPosts";
 
 export async function generateStaticParams() {

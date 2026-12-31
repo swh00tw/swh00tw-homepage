@@ -1,4 +1,5 @@
 import { getPost } from "./getPost";
+import { basePath } from "@/app/v0/constant";
 import { cn } from "@/utils/cn";
 import { Text } from "@radix-ui/themes";
 import Image from "next/image";
@@ -55,10 +56,10 @@ export default function Layout({
       </div>
       <div>{children}</div>
       <div className="flex flex-row gap-x-4 text-blue-11">
-        <Link href="/about" className="hover:underline">
+        <Link href={`${basePath}/about`} className="hover:underline">
           About author
         </Link>
-        <Link href="/log" className="hover:underline">
+        <Link href={`${basePath}/log`} className="hover:underline">
           Read other log
         </Link>
       </div>

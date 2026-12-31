@@ -1,5 +1,6 @@
 import { getProjects } from "./getProjects";
 import { BentoGrid, BentoGridItem } from "./BentoGrid";
+import { basePath } from "../constant";
 import { cn } from "@/utils/cn";
 import Image from "next/image";
 import { Text } from "@radix-ui/themes";
@@ -23,7 +24,7 @@ export default function Page() {
               key={project.slug}
               title={project.meta.displayName}
               description={project.meta.desc}
-              href={`/projects/${project.slug}`}
+              href={`${basePath}/projects/${project.slug}`}
               className={cn(
                 idx === 0
                   ? "col-span-1 sm:col-span-2 lg:col-span-3"

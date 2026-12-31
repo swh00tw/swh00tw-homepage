@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { basePath } from "./constant";
 
 export type HeaderbarLink = {
   label: string;
@@ -21,10 +22,10 @@ const openTabContext = createContext<OpenTabContextType>({
 });
 
 const fixedLinks: HeaderbarLink[] = [
-  { label: "index", href: "/", allowClose: false },
-  { label: "/about", href: "/about", allowClose: false },
-  { label: "/projects", href: "/projects", allowClose: false },
-  { label: "/log", href: "/log", allowClose: false },
+  { label: "index", href: basePath, allowClose: false },
+  { label: "/about", href: `${basePath}/about`, allowClose: false },
+  { label: "/projects", href: `${basePath}/projects`, allowClose: false },
+  { label: "/log", href: `${basePath}/log`, allowClose: false },
 ];
 
 export function OpenTabsProvider({ children }: { children: React.ReactNode }) {
@@ -40,12 +41,12 @@ export function OpenTabsProvider({ children }: { children: React.ReactNode }) {
 
   const closeTab = (tabHref: string) => {
     setOpenTabs(
-      openTabs.filter((t) => (t.label === tabHref ? !t.allowClose : true)),
+      openTabs.filter((t) => (t.href === tabHref ? !t.allowClose : true)),
     );
     // if the tab is the current tab, navigate to the previous tab
     if (pathname === tabHref) {
       if (window?.history?.length === 1) {
-        router.push("/");
+        router.push(basePath);
       } else {
         router.back();
       }

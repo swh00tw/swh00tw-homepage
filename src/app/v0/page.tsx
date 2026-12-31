@@ -2,7 +2,7 @@ import { Flex, Grid, Text } from "@radix-ui/themes";
 import { DirectionAwareHover } from "./DirectAwareHover";
 import { Github, Linkedin } from "lucide-react";
 import Link from "next/link";
-import { externalLinks } from "./constant";
+import { basePath, externalLinks } from "./constant";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
       gapY={"2"}
     >
       <DirectionAwareHover
-        href="/about"
+        href={`${basePath}/about`}
         imageUrl="/about.webp"
         gridColumnStart={{
           initial: "2",
@@ -38,7 +38,7 @@ export default function Home() {
         <Text size="1">About Frank Hsu.</Text>
       </DirectionAwareHover>
       <DirectionAwareHover
-        href="/log"
+        href={`${basePath}/log`}
         imageUrl="/posts.webp"
         gridRowStart={{
           initial: "3",
@@ -62,7 +62,7 @@ export default function Home() {
         <Text size="1">Some random thoughts.</Text>
       </DirectionAwareHover>
       <DirectionAwareHover
-        href="/projects"
+        href={`${basePath}/projects`}
         imageUrl="/projects.webp"
         gridColumnStart={{
           initial: "3",
